@@ -1,3 +1,14 @@
+# AXMART³ 현황 · 2026-12-26 KST
+
+- 홈페이지 정적 미리보기와 [설계도](docs/AUTONOMY_BLUEPRINT.md)를 기존 저장소에 함께 갱신한다. 직전 main은 `153b9e217840fd200c0f781a4b71c4ebf16001d2`다. 이 문서가 포함된 커밋의 Checks에서 동 버전의 배포 결과를 확인한다.
+- WEB 자체 검증은 npm test 4/4, npm run build 통과. 로컬 Chromium에서 320, 390, 760, 768, 1024, 1440px의 가로 넘침, 모바일 메뉴, 다섯 정산 판정, 키보드 검색·필터·상세, 외부 요청과 스크립트 오류를 확인했다. 운영 주소 검증은 별개다.
+- [CUBE 자동 검사](https://github.com/hibi89/AX_MART/actions/runs/43240934297)는 `037aa8bf5e9b251d39fa909f4354d10901fa4ed6`에서 Linux·Windows 각각 117개다. [PC CARE 검사](https://github.com/hibi89/AX_MART/actions/runs/43131173581)는 `0ba167682c848056c5717c717b3b0d1ca98a9f3c`에서 Windows 합성 Python 101개, Node 130개, PowerShell 5.1 구문 20개 파일이다. 각 기록은 해당 검사 대상에만 적용된다.
+- 009는 모의 체험이다. 실제 L4 독립 평가, L5 개선 배포, PC CARE 실기기 및 복구 검증, 실거래와 채택 연동은 NOT_RUN이다. 제품 RELEASE HOLD. 전체 최종설계 구현률과 검증률은 가중치 및 독립 근거 미확정으로 UNASSESSED다.
+
+## 과거 이력
+
+아래의 최신 표기와 수치는 각 기록 시점 기준이다.
+
 # AXMART 현황 — 2026-10-30 KST
 
 ## 완료

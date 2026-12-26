@@ -30,3 +30,37 @@ assert.doesNotMatch(html,/name:'AXMART PC CARE USB'/);
 assert.doesNotMatch(html,/AXMART³ PC CARE/);
 assert.match(html,/Windows 실기기 미검증/);
 });
+
+import {Script,runInNewContext} from 'node:vm';
+
+test('All page anchors resolve once, with no enabled commerce or collection',async()=>{
+  const html=await readFile(join(root,'index.html'),'utf8');
+  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  for(const [,id] of html.split("<script>")[0].matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(id),id);
+  for(const id of ['market','matchdesk','features','modules','updates','pc-care','steps','feedback']){
+    assert.ok(ids.includes(id),id);
+  }
+  for(const term of ['L4 후보','합성 데이터','미측정','미부여','L5 연구','배포 보류','43240934297','43131173581']){
+    assert.ok(html.includes(term),term);
+  }
+  assert.doesNotMatch(html,/fetch\(|XMLHttpRequest|sendBeacon|<form[^>]+action=|<input[^>]+type="file"|<script[^>]+src=/i);
+});
+
+test('MatchDesk walkthrough distinguishes evidence from arithmetic and never authorizes payment',async()=>{
+  const html=await readFile(join(root,'index.html'),'utf8');
+  const script=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  new Script(script);
+  const model=script.slice(script.indexOf('const scenarios'),script.indexOf('function selectCase'));
+  const results=runInNewContext(model+'\nObject.entries(scenarios).map(([key,doc])=>[key,reconcile(doc)])',{}, {timeout:500});
+  const expected={
+    over:[120000,'보류 · 과다 청구'],
+    credit:[0,'대조 완료 · 지급 승인 대기'],
+    missing:[0,'보류 · 증빙 누락'],
+    altered:[0,'보류 · 원본 변경'],
+    absent:[null,'계산 대기']
+  };
+  assert.deepEqual([...html.matchAll(/data-case="(\w+)"/g)].map(m=>m[1]),Object.keys(expected));
+  assert.deepEqual(Array.from(results,([key])=>key),Object.keys(expected));
+  for(const [key,item] of results)assert.deepEqual([item.gap,item.decision],expected[key]);
+});

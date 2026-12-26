@@ -1,3 +1,13 @@
+# AXMART³ 운영 인계 · 2026-12-26 KST
+
+기존 main의 `153b9e217840fd200c0f781a4b71c4ebf16001d2`에서 자율업무 마켓으로 개편했다. 페이지와 설계의 버전은 이 문서 변경 커밋을 기준으로 한다. 아래 10월 기록의 최신 표시는 당시 기준이다.
+
+1. [현황](STATUS.md), [요구](REQUIREMENTS.md), [설계](docs/AUTONOMY_BLUEPRINT.md), [Codex 시작 문서](CODEX_START.md)를 확인한다. 홈페이지는 index.html, 검사 코드는 tests/site.test.mjs다.
+2. 기존 `ax-mart` 프로젝트와 main 자동 배포 경로를 유지한다. 커밋별 Checks와 [운영 화면](https://ax-mart.pages.dev/)을 따로 확인한다. [확인 및 복귀 절차](CLOUDFLARE_DEPLOY.md)를 따른다.
+3. 다음은 AM-01 기존 카탈로그 변환과 검증이다. PC CARE와 CUBE 개발 브랜치를 보존했다. 홈페이지 코드는 009 제품 실행기와 분리돼 있다. 외부 입점, 결제·설치·채용, 제품 정식 배포와 고객 정보 연결은 보류한다.
+
+---
+
 # AXMART HANDOFF — 2026-10-30 KST
 
 1. 목표/요구/기술: 선택된 귀여운 다크 해커 AXMART 사이트를 Cloudflare Pages Git 연동 가능하게 준비. 정적 HTML/CSS/JS, Node 18+ 외부 의존성 없는 build, 실제 결제 제외.
